@@ -1,0 +1,429 @@
+
+<!doctype html>
+<html lang="en" class="h-100">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+    <meta name="description" content="ElectrumSVP v0.3.0 release announcement: improved synchronization, ElectrumR support, watch-only wallets, animated QR transfers, and offline signing."/>
+    <meta name="author" content="TruthMachine"/>
+    <meta property="og:site_name" content="ElectrumSVP"/>
+    <meta property="og:title" content="ElectrumSVP v0.3.0"/>
+    <meta property="og:description" content="Official release announcement for ElectrumSVP v0.3.0"/>
+    <title>ElectrumSVP - v0.3.0</title>
+
+    <link rel="stylesheet" href="../../theme/css/fontawesome-v5.6.3.min.css">
+    <link rel="stylesheet" href="../../theme/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../theme/css/local.css?8">
+    <link rel="icon" href="../../theme/img/favicon.ico">
+
+    <style>
+      .entry-content p {
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+
+  <body class="d-flex flex-column h-100">
+    <main role="main" class="flex-shrink-0 mb-3">
+
+      <div class="bg-dark">
+        <div class="container">
+          <nav class="navbar navbar-dark navbar-expand-lg">
+            <a class="navbar-brand" href="../../index.html">
+              <img height="40px" src="../../theme/img/ESV_logo_wh_RGB_full.svg"/>
+            </a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="container content-container pt-2">
+        <div class="row justify-content-center esv-article">
+          <div class="col-lg-8 mt-3">
+
+            <section id="content" class="body">
+              <header>
+
+                <h2 class="entry-title">
+                  <a href="#" rel="bookmark">
+                    ElectrumSVP v0.3.0
+                  </a>
+                </h2>
+
+                <div class="post-time">
+                  <time class="published">
+                    December 7, 2026
+                  </time>
+                </div>
+
+                <address class="vcard author">
+                  By TruthMachine
+                </address>
+              </header>
+
+              <div class="entry-content pt-3">
+
+                <p>
+                  ElectrumSVP v0.3.0 is now released.
+                </p>
+
+                <p>
+                  This release represents a substantial step forward in the development of ElectrumSVP. Version 0.3.0 introduces important new features, bug fixes, network security and efficiency improvements, blockchain synchronization optimizations, and expanded server connectivity.
+                </p>
+
+                <p>
+                  Some of the highlights include a new watch-only wallet workflow, an animated QR transfer protocol, enhanced TLS verification, experimental subscription privacy using dummy subscriptions, and a new networking protocol designed to work with the ElectrumR server architecture.
+                </p>
+
+                <p>
+                  Together, these improvements significantly expand the wallet's ability to handle large transaction histories. Using the new networking protocol and ElectrumR APIs, ElectrumSVP has demonstrated support for wallets containing approximately 100,000 transactions, representing a major improvement in large-wallet synchronization compared with previous versions.
+                </p>
+
+                <p>
+                  A central objective of this release has been to improve the wallet's ability to handle demanding workloads while strengthening the reliability and security of its underlying network communication.
+                </p>
+
+                <div class="alert alert-primary mt-3" role="alert">
+                  <b>ElectrumSVP v0.3.0</b><br/>
+                  Official release packages and verification information will be available from the
+                  <a href="https://github.com/TruthMachine/ElectrumSVP/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer">
+                    ElectrumSVP v0.3.0 GitHub release page
+                  </a>.
+                </div>
+
+                <div class="section">
+                  <h2>Major Improvements</h2>
+
+                  <h3>ElectrumR Server Support and Networking Improvements</h3>
+
+                  <p>
+                    ElectrumSVP now supports the ElectrumR server architecture, providing compatibility with a new server implementation written in Rust.
+                  </p>
+
+                  <p>
+                    This integration introduces a new networking protocol and makes use of additional APIs offered by ElectrumR. These include paginated transaction-history retrieval for addresses with large histories, as well as a transaction-count method that helps the wallet determine whether an account has been fully synchronized.
+                  </p>
+
+                  <p>
+                    The count API is particularly useful for large wallets because it provides an additional way to identify missing transaction history rather than relying exclusively on the results returned by individual history requests.
+                  </p>
+
+                  <p>
+                    ElectrumSVP also introduces improved batching and concurrency for network operations involving transaction retrieval, Merkle proof requests, and script-hash subscriptions. These improvements allow multiple requests to be processed more efficiently while helping synchronization remain reliable under demanding conditions.
+                  </p>
+
+                  <p>
+                    The combined improvements to the networking protocol, request handling, and server APIs are what make the substantial increase in large-wallet capacity possible.
+                  </p>
+
+                  <h3>Improved Synchronization and Large Wallet Support</h3>
+
+                  <p>
+                    Wallet synchronization has received extensive attention throughout this release.
+                  </p>
+
+                  <p>
+                    Large wallets can place considerable demands on both the client and the server, particularly when they contain many addresses and extensive transaction histories. ElectrumSVP 0.3.0 improves the way this information is requested, processed, and reconciled.
+                  </p>
+
+                  <p>
+                    The new paginated history workflow, transaction-count checks, and improved network concurrency provide a more effective approach to restoring and synchronizing wallets with large numbers of transactions.
+                  </p>
+
+                  <p>
+                    These changes are especially important for users restoring wallets with extensive address histories or importing large collections of previously used addresses.
+                  </p>
+
+                  <h3>Enhanced TLS Verification and Connection Security</h3>
+
+                  <p>
+                    TLS verification and network connection handling have been improved to strengthen the security of communication between ElectrumSVP and its servers.
+                  </p>
+
+                  <p>
+                    These changes form part of the broader effort to improve network reliability while maintaining secure connections across different server implementations.
+                  </p>
+
+                  <h3>Watch-Only Wallets and Imported Addresses</h3>
+
+                  <p>
+                    Version 0.3.0 introduces an expanded watch-only workflow, giving users greater flexibility when separating wallet monitoring from private-key storage.
+                  </p>
+
+                  <p>
+                    A new watch-only account option allows users to import an extended account public key or individual public addresses. These accounts can monitor transaction activity and construct unsigned transactions without requiring private keys to be stored on the online device.
+                  </p>
+
+                  <p>
+                    Imported-address accounts have also been improved to support unsigned transaction construction. A new signing protocol makes it possible to prepare transactions in ElectrumSVP and transfer them to a separate signing environment.
+                  </p>
+
+                  <p>
+                    This functionality is designed to work alongside <b>ElectrumSVP Signer</b>, the companion offline signing application. Together, the two applications provide a workflow in which an online wallet can monitor funds and prepare transactions while private keys remain isolated on a separate device.
+                  </p>
+
+                  <h3>Animated QR Transfer Protocol</h3>
+
+                  <p>
+                    ElectrumSVP 0.3.0 introduces an animated QR transfer protocol to improve the exchange of transaction data between separate devices.
+                  </p>
+
+                  <p>
+                    Traditional single-frame QR codes work well for smaller amounts of data, but unsigned transactions and other payloads can become too large to fit into a single QR image. This can make QR-based transfer impractical for certain transactions.
+                  </p>
+
+                  <p>
+                    The new animated protocol divides larger payloads into multiple frames, allowing them to be transferred through a sequence of QR images and reconstructed on the receiving device.
+                  </p>
+
+                  <p>
+                    This makes it possible to transfer and sign substantially larger transactions using the same QR-based workflow, without requiring a direct network connection between the devices.
+                  </p>
+
+                  <p>
+                    The protocol has been implemented for Windows and Linux. On macOS, QR scanning has been adapted to work with CalinsQRReader.
+                  </p>
+
+                  <h3>Experimental Subscription Privacy</h3>
+
+                  <p>
+                    This release introduces an experimental privacy option based on dummy script-hash subscriptions.
+                  </p>
+
+                  <p>
+                    The mechanism introduces additional dummy subscriptions alongside the wallet's actual subscriptions. The purpose is to make it more difficult for a server to distinguish genuine wallet subscriptions from additional requests that do not correspond to the user's actual addresses.
+                  </p>
+
+                  <p>
+                    This feature is experimental and represents an ongoing area of development. It should not be considered a complete privacy solution, but it provides a foundation for further work on reducing the information disclosed through server communication.
+                  </p>
+
+                  <h3>BREAD Verification and Proof Handling</h3>
+
+                  <p>
+                    BREAD (<b>Blockchain Referenced Evidence and Data</b>) continues to be an important part of ElectrumSVP's approach to independent transaction verification.
+                  </p>
+
+                  <p>
+                    This release includes improvements to the way transaction proofs are handled during synchronization and wallet balance updates.
+                  </p>
+
+                  <p>
+                    The wallet now ensures that the required proof data is present before treating a transaction as settled and allocating its value to the wallet balance. This helps ensure that transaction state and displayed balances are supported by the necessary verification data.
+                  </p>
+
+                  <p>
+                    Automatic caching of BREAD proof data has also been changed. Proofs are no longer automatically cached during normal synchronization; instead, they are cached when users explicitly check or export them. This avoids unnecessary proof-cache activity when synchronizing large wallets.
+                  </p>
+
+                  <p>
+                    BREAD remains an important foundation for future verification workflows, including the possibility of adapting how much blockchain data a wallet needs to retrieve and maintain locally.
+                  </p>
+                </div>
+
+                <div class="section">
+                  <h2>Additional Fixes and Improvements</h2>
+
+                  <p>
+                    Alongside the major features, version 0.3.0 includes numerous smaller fixes and refinements throughout the wallet.
+                  </p>
+
+                  <ul>
+                    <li>Improved handling of coins identified as coinbase rewards.</li>
+                    <li>Fixes for password changes affecting certain multi-signature accounts.</li>
+                    <li>Improved transaction-state handling to ensure required proofs are available before balances are updated.</li>
+                    <li>Changes to BREAD proof caching to reduce unnecessary work during large-wallet synchronization.</li>
+                    <li>Further improvements to network request handling and synchronization reliability.</li>
+                    <li>Additional compatibility fixes for Linux distributions, including Arch-based systems.</li>
+                    <li>General interface, wallet, and transaction-handling refinements.</li>
+                  </ul>
+                </div>
+
+                <div class="section">
+                  <h2>Platform and Packaging Changes</h2>
+
+                  <h3>Native Apple Silicon Support</h3>
+
+                  <p>
+                    One of the most significant platform improvements in this release is the addition of a native macOS arm64 build for Apple Silicon systems.
+                  </p>
+
+                  <p>
+                    ElectrumSVP now provides separate macOS builds for Apple Silicon and Intel-based Macs, allowing users to run the version appropriate for their hardware.
+                  </p>
+
+                  <p>
+                    macOS QR scanning has also received improvements, including an adaptation for CalinsQRReader.
+                  </p>
+
+                  <h3>Windows QR Scanning and Packaging</h3>
+
+                  <p>
+                    QR scanning has been improved across platforms. The new animated QR protocol is particularly important for transferring larger transaction payloads that cannot be represented by a single QR frame.
+                  </p>
+
+                  <p>
+                    The separate portable Windows executable has been deprecated. Users should use the standard Windows executable, which already supports portable operation.
+                  </p>
+
+                  <h3>Linux Compatibility</h3>
+
+                  <p>
+                    Additional compatibility improvements have been made for Linux environments, including Arch-based distributions. These changes address platform-specific issues identified during testing.
+                  </p>
+                </div>
+
+                <div class="section">
+                  <h2>ElectrumSVP and Offline Signing</h2>
+
+                  <p>
+                    An important part of the direction behind this release is the integration of ElectrumSVP with its companion offline signing application, ElectrumSVP Signer.
+                  </p>
+
+                  <p>
+                    The combination is designed to make secure transaction workflows more accessible. Users can keep an online device responsible for monitoring addresses, synchronizing transaction history, and preparing unsigned transactions, while a separate offline device holds the private keys and performs the signing operation.
+                  </p>
+
+                  <p>
+                    The watch-only account workflow, imported-address transaction construction, and animated QR protocol are important parts of making this separation practical.
+                  </p>
+
+                  <p>
+                    One of the goals for future development is to provide clearer guidance and educational material showing users how to configure and use both applications together to establish a secure storage and spending workflow.
+                  </p>
+                </div>
+
+                <div class="section">
+                  <h2>Scaling, SPV, and the Future of ElectrumSVP</h2>
+
+                  <p>
+                    ElectrumSVP is being developed with both the needs of today's users and the potential future demands of the Bitcoin SV network in mind.
+                  </p>
+
+                  <p>
+                    The current priority is to provide users with a practical and comprehensive wallet experience. This includes maintaining access to historical transaction information, indexing wallet activity, and providing the verification tools needed to understand and independently check transactions.
+                  </p>
+
+                  <p>
+                    At the same time, the Electrum architecture is being developed so that the wallet can adapt if network conditions and transaction volumes change significantly in the future, assuming such volume can manifest without an accompanying protocol change to the Bitcoin network.
+                  </p>
+
+                  <p>
+                    Some users anticipate a future in which the Bitcoin SV network processes extremely large numbers of transactions. While that level of activity may still be a long way off, it is worth considering how wallets will operate if the cost of maintaining a complete history becomes increasingly significant.
+                  </p>
+
+                  <p>
+                    This is one reason why so much development effort has gone into BREAD verification. By making transaction evidence more accessible and reusable, BREAD provides a foundation for designing alternative SPV workflows if they become necessary.
+                  </p>
+
+                  <p>
+                    The vision for ElectrumSVP is not to eliminate indexing altogether. Rather, it is to give users the flexibility to minimize chain scanning when appropriate, while retaining indexing as a valuable source of historical transaction information and a verification backstop.
+                  </p>
+
+                  <p>
+                    If transaction volumes eventually reach the levels sometimes envisioned for the network, maintaining comprehensive transaction indexes may itself become an economic service that users could choose to pay for. ElectrumSVP is being developed with the flexibility to adapt to that possibility.
+                  </p>
+
+                  <h3>Transaction Broadcasting and Peer-to-Peer Use</h3>
+
+                  <p>
+                    Electrum-based transaction broadcasting remains an important low-cost avenue for users. Transactions may be broadcast with fees as low as one satoshi, and there are still many miners who include those transactions in blocks, while competing systems require a minimum of 100 satoshis per kilobyte just to broadcast a transaction to the Bitcoin network.
+                  </p>
+
+                  <p>
+                    Another advantage of Electrum is that, unlike competing approaches that impose restrictions on chains of unconfirmed transactions, ElectrumSVP does not impose a wallet-side limit on the number of unconfirmed transactions a user can construct and broadcast. Actual acceptance and confirmation remain subject to the policies of the network participants handling those transactions, but currently, transactions constructed in this way are reliably being included in the blockchain.
+                  </p>
+
+                  <p>
+                    ElectrumSVP also continues to support peer-to-peer transaction workflows. The animated QR protocol makes transferring transactions between separate devices more convenient, and further improvements to these workflows are planned.
+                  </p>
+                </div>
+
+                <div class="section">
+                  <h2>Release Verification</h2>
+
+                  <p>
+                    Official release packages are accompanied by SHA-256 checksums and cryptographic signatures so that users can verify the integrity and authenticity of downloaded files.
+                  </p>
+
+                  <p>
+                    Users are encouraged to verify the checksums and signatures before installing ElectrumSVP.
+                  </p>
+
+                  <p>
+                    <b>Release signing key fingerprint:</b>
+                  </p>
+
+                  <pre>E9BAFA19B15E6C2C158CDD400DB16C74A9CA7CF6</pre>
+
+                  <p>
+                    The release packages, checksums, and signatures will be published on the official GitHub release page.
+                  </p>
+                </div>
+
+                <div class="section">
+                  <h2>Reporting Problems</h2>
+
+                  <p>
+                    Although ElectrumSVP v0.3.0 is an official stable release, users are encouraged to report crashes, transaction problems, verification failures, synchronization issues, or other unexpected behavior.
+                  </p>
+
+                  <p>
+                    When reporting a problem, please include as much relevant information as possible, including:
+                  </p>
+
+                  <ul>
+                    <li>Operating system and version</li>
+                    <li>ElectrumSVP version</li>
+                    <li>Steps required to reproduce the problem</li>
+                    <li>Relevant error messages or logs</li>
+                    <li>Whether the problem affects a particular wallet or transaction</li>
+                  </ul>
+
+                  <p>
+                    Please do not publish wallet seeds, private keys, passwords, or other sensitive wallet information when reporting an issue.
+                  </p>
+                </div>
+
+                <div class="section">
+                  <h2>Looking Forward</h2>
+
+                  <p>
+                    ElectrumSVP v0.3.0 represents an important milestone in the continued development of the project.
+                  </p>
+
+                  <p>
+                    The improvements in this release strengthen the wallet's ability to handle large transaction histories, communicate with different server implementations, support independent transaction verification, and provide more flexible wallet and offline signing workflows.
+                  </p>
+
+                  <p>
+                    The long-term objective remains to build a secure, capable, and adaptable SPV wallet for Bitcoin SV users, while continuing to improve reliability, privacy, and transaction control.
+                  </p>
+
+                  <p>
+                    I would like to thank the members of the community who have tested the application, reported problems, and brought issues to my attention. Their feedback has helped make ElectrumSVP 0.3.0 a better release.
+                  </p>
+                </div>
+
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer class="footer site-footer bg-dark py-2 mt-auto">
+      <div class="container">
+        <p class="text-center text-white-50 mt-4 mb-2">
+          ElectrumSVP Project
+        </p>
+      </div>
+    </footer>
+
+    <script src="../../theme/js/jquery-3.3.1.min.js"></script>
+    <script src="../../theme/js/bootstrap.min.js"></script>
+
+  </body>
+</html>
+
